@@ -1,0 +1,70 @@
+{
+  "name": "freezed-generator",
+  "displayName": "Freezed Generator",
+  "publisher": "local",
+  "version": "0.0.1",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "flutter",
+    "dart",
+    "freezed",
+    "json",
+    "model"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JycTheDev/freezed-generator.git"
+  },
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "freezedGenerator.fromJson",
+        "title": "Freezed: Generate from JSON"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "freezedGenerator.fromJson",
+        "key": "ctrl+shift+f",
+        "mac": "cmd+shift+f"
+      }
+    ],
+    "configuration": {
+      "title": "Freezed Generator",
+      "properties": {
+        "freezedGenerator.outputFolder": {
+          "type": "string",
+          "default": "lib/models",
+          "description": "Relative path from workspace root where models will be saved e.g. lib/models"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "test": "@vscode/test-cli",
+    "lint": "eslint src",
+    "lint:fix": "eslint src --fix",
+    "format": "prettier --write \"src/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\""
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.105.0",
+    "@types/node": "^18.0.0",
+    "@types/mocha": "^10.0.0",
+    "typescript": "^5.0.0",
+    "eslint": "^8.0.0",
+    "typescript-eslint": "^8.0.0",
+    "prettier": "^3.0.0"
+  }
+}
